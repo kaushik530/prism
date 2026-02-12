@@ -91,7 +91,7 @@ export function AnimatedBackground() {
     }, []);
 
     return (
-        <div className="fixed inset-0 -z-10 overflow-hidden">
+        <div className="fixed inset-0 -z-10 overflow-hidden" suppressHydrationWarning>
             {/* Gradient mesh background */}
             <motion.div
                 className="absolute inset-0"
@@ -103,6 +103,7 @@ export function AnimatedBackground() {
             linear-gradient(180deg, #020617 0%, #0f172a 100%)
           `,
                 }}
+                initial={false}
                 animate={{
                     backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"],
                 }}
